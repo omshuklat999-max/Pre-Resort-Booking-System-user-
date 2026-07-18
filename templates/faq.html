@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ | Resort Booking System</title>
+<style>
+  :root {
+    --primary: #0f6e5c;
+    --primary-dark: #0a4f42;
+    --accent: #e8b84b;
+    --bg: #f7f9f8;
+    --text: #223;
+    --muted: #5a6b66;
+    --card-bg: #ffffff;
+    --shadow: 0 8px 24px rgba(15, 110, 92, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    padding: 60px 20px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    font-size: 1.1rem;
+    color: #dff2ec;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  nav {
+    background: var(--primary-dark);
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 14px 0;
+  }
+  nav a {
+    color: #eafaf4;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+  }
+  nav a:hover, nav a.active {
+    color: var(--accent);
+  }
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 50px 20px 80px;
+  }
+  .search-box {
+    margin-bottom: 30px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #d9e2df;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+  .search-box input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 110, 92, 0.12);
+  }
+  .category-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .category-tabs button {
+    background: #fff;
+    border: 1px solid #d9e2df;
+    color: var(--muted);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .category-tabs button:hover {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+  .category-tabs button.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .faq-item {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    overflow: hidden;
+    border-left: 4px solid var(--primary);
+  }
+  .faq-question {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 18px 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .faq-question .icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #eafaf1;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: transform 0.25s ease;
+  }
+  .faq-item.open .faq-question .icon {
+    transform: rotate(45deg);
+  }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    padding: 0 22px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .faq-item.open .faq-answer {
+    max-height: 400px;
+    padding: 0 22px 20px;
+  }
+  .no-results {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px 0;
+    display: none;
+  }
+  .contact-cta {
+    margin-top: 40px;
+    background: var(--card-bg);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 28px;
+    text-align: center;
+    border-top: 5px solid var(--accent);
+  }
+  .contact-cta h3 {
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+  }
+  .contact-cta p {
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .contact-cta a.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 26px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .contact-cta a.btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+  }
+  footer {
+    background: var(--primary-dark);
+    color: #cfe9e1;
+    text-align: center;
+    padding: 24px;
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Frequently Asked Questions</h1>
+  <p>Find quick answers about bookings, cancellations, payments, and more.</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="resorts.html">Resorts</a>
+  <a href="booking.html">Book Now</a>
+  <a href="about.html">About</a>
+  <a href="faq.html" class="active">FAQ</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+
+  <div class="search-box">
+    <input type="text" id="faqSearch" placeholder="Search for a question...">
+  </div>
+
+  <div class="category-tabs">
+    <button class="active" data-category="all">All</button>
+    <button data-category="booking">Booking</button>
+    <button data-category="payment">Payment</button>
+    <button data-category="cancellation">Cancellation</button>
+    <button data-category="account">Account</button>
+  </div>
+
+  <div id="faqList">
+
+    <div class="faq-item" data-category="booking">
+      <button class="faq-question">
+        How do I book a resort?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Go to the "Book Now" page, choose your resort, room type, check-in and check-out dates, enter the number of guests, and fill in your contact details. Once submitted, you'll get a confirmation with your Booking ID.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" data-category="booking">
+      <button class="faq-question">
+        Can I book for multiple rooms at once?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Currently each booking request covers one room. If you need multiple rooms, please submit a separate booking for each room, or contact our support team for a group reservation.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" data-category="booking">
+      <button class="faq-question">
+        Will I receive a confirmation after booking?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes. After a successful booking, you'll see a confirmation page with your Booking ID and stay details, and a copy will also be sent to your registered email address.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" data-category="payment">
+      <button class="faq-question">
+        What payment methods are accepted?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>We accept major debit and credit cards, UPI, and net banking. All payments are processed through a secure payment gateway, so your card details are never stored on our servers.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" data-category="payment">
+      <button class="faq-question">
+        Is my payment information secure?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes. All transactions are encrypted and processed through a trusted third-party payment gateway that complies with industry security standards.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" data-category="payment">
+      <button class="faq-question">
+        Do prices include taxes?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Room prices shown during booking include applicable taxes unless stated otherwise. Any additional service charges, if applicable, will be clearly shown before you confirm your booking.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" data-category="cancellation">
+      <button class="faq-question">
+        How do I cancel or modify my booking?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Log in to your account, go to "My Bookings," and select the reservation you want to change. You can request a cancellation or modification from there, or contact our support team directly.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" data-category="cancellation">
+      <button class="faq-question">
+        What is the cancellation policy?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Cancellations made at least 48 hours before check-in are eligible for a full refund. Cancellations within 48 hours of check-in may incur a one-night charge, depending on the resort's policy.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" data-category="cancellation">
+      <button class="faq-question">
+        How long does a refund take?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Approved refunds are typically processed within 5–7 business days and credited back to your original payment method.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" data-category="account">
+      <button class="faq-question">
+        Do I need an account to make a booking?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>You can book as a guest, but creating an account lets you track your booking history, save preferences, and manage upcoming reservations more easily.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" data-category="account">
+      <button class="faq-question">
+        I forgot my password. What should I do?
+        <span class="icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <p>Click "Forgot Password" on the login page and enter your registered email address. You'll receive a link to reset your password securely.</p>
+      </div>
+    </div>
+
+    <div class="no-results" id="noResults">No matching questions found. Try a different search term.</div>
+
+  </div>
+
+  <div class="contact-cta">
+    <h3>Still have questions?</h3>
+    <p>Our support team is happy to help with anything not covered here.</p>
+    <a href="contact.html" class="btn">Contact Us</a>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2026 Resort Booking System. Built as a project by the development

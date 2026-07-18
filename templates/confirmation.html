@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Confirmed | Resort Booking System</title>
+<style>
+  :root {
+    --primary: #0f6e5c;
+    --primary-dark: #0a4f42;
+    --accent: #e8b84b;
+    --bg: #f7f9f8;
+    --text: #223;
+    --muted: #5a6b66;
+    --card-bg: #ffffff;
+    --shadow: 0 8px 24px rgba(15, 110, 92, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    padding: 60px 20px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    font-size: 1.1rem;
+    color: #dff2ec;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  nav {
+    background: var(--primary-dark);
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 14px 0;
+  }
+  nav a {
+    color: #eafaf4;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+  }
+  nav a:hover, nav a.active {
+    color: var(--accent);
+  }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 50px 20px 80px;
+  }
+  .confirm-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 40px;
+    border-top: 5px solid var(--primary);
+    text-align: center;
+  }
+  .checkmark {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .checkmark svg {
+    width: 38px;
+    height: 38px;
+    stroke: #fff;
+    stroke-width: 3;
+    fill: none;
+  }
+  .confirm-card h2 {
+    color: var(--primary-dark);
+    font-size: 1.7rem;
+    margin-bottom: 8px;
+  }
+  .confirm-card > p.sub {
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+  .booking-id {
+    display: inline-block;
+    background: #f1f8f5;
+    border: 1px dashed var(--primary);
+    color: var(--primary-dark);
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+  .details {
+    text-align: left;
+    border-top: 1px solid #e5ece9;
+    margin-top: 10px;
+    padding-top: 20px;
+  }
+  .details .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f4f2;
+    font-size: 0.95rem;
+  }
+  .details .row:last-child {
+    border-bottom: none;
+  }
+  .details .label {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .details .value {
+    color: var(--text);
+    font-weight: 600;
+    text-align: right;
+  }
+  .total-row .value {
+    color: var(--primary);
+    font-size: 1.15rem;
+  }
+  .actions {
+    margin-top: 32px;
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--primary-dark);
+    border: 2px solid var(--primary);
+  }
+  .btn-outline:hover {
+    background: #f1f8f5;
+    transform: translateY(-1px);
+  }
+  .note {
+    margin-top: 24px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  footer {
+    background: var(--primary-dark);
+    color: #cfe9e1;
+    text-align: center;
+    padding: 24px;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 640px) {
+    .details .row { flex-direction: column; gap: 4px; }
+    .details .value { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Booking Confirmed</h1>
+  <p>Your reservation has been successfully placed. A confirmation email is on its way to you.</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="resorts.html">Resorts</a>
+  <a href="booking.html">Book Now</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+  <div class="confirm-card">
+
+    <div class="checkmark">
+      <svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6"></polyline></svg>
+    </div>
+
+    <h2>Thank You, <span id="guestName">Guest</span>!</h2>
+    <p class="sub">Your booking has been received and is now confirmed.</p>
+
+    <div class="booking-id">Booking ID: <span id="bookingId">RB-000000</span></div>
+
+    <div class="details">
+      <div class="row">
+        <span class="label">Resort</span>
+        <span class="value" id="resortName">—</span>
+      </div>
+      <div class="row">
+        <span class="label">Room Type</span>
+        <span class="value" id="roomType">—</span>
+      </div>
+      <div class="row">
+        <span class="label">Check-In</span>
+        <span class="value" id="checkIn">—</span>
+      </div>
+      <div class="row">
+        <span class="label">Check-Out</span>
+        <span class="value" id="checkOut">—</span>
+      </div>
+      <div class="row">
+        <span class="label">Guests</span>
+        <span class="value" id="guests">—</span>
+      </div>
+      <div class="row total-row">
+        <span class="label">Total Amount</span>
+        <span class="value" id="totalAmount">—</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="index.html" class="btn btn-primary">Back to Home</a>
+      <a href="booking.html" class="btn btn-outline">Make Another Booking</a>
+    </div>
+
+    <p class="note">A copy of this confirmation has been sent to your registered email address. Please keep your Booking ID for reference.</p>
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 Resort Booking System. Built as a project by the development team.
+</footer>
+
+<script>
+  // Reads booking details passed via URL query parameters, e.g.:
+  // confirmation.html?name=Aditi+Sharma&resort=Palm+Bay+Resort&room=Deluxe+Room
+  // &checkin=2026-08-01&checkout=2026-08-04&guests=2&amount=6300&id=RB-482913
+  //
+  // Falls back to sample data if no parameters are present, so the page
+  // can still be previewed on its own.
+
+  function getParam(params, key, fallback) {
+    const val = params.get(key);
+    return val ? decodeURIComponent(val) : fallback;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+
+  const data = {
+    name: getParam(params, 'name', 'Guest'),
+    resort: getParam(params, 'resort', 'Palm Bay Resort'),
+    room: getParam(params, 'room', 'Deluxe Room'),
+    checkin: getParam(params, 'checkin', '2026-08-01'),
+    checkout: getParam(params, 'checkout', '2026-08-04'),
+    guests: getParam(params, 'guests', '2'),
+    amount: getParam(params, 'amount', '6300'),
+    id: getParam(params, 'id', 'RB-' + Math.floor(100000 + Math.random() * 900000))
+  };
+
+  function formatDate(dateStr) {
+    const d = new Date(dateStr);
+    if (isNaN(d)) return dateStr;
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  document.getElementById('guestName').textContent = data.name;
+  document.getElementById('bookingId').textContent = data.id;
+  document.getElementById('resortName').textContent = data.resort;
+  document.getElementById('roomType').textContent = data.room;
+  document.getElementById('checkIn').textContent = formatDate(data.checkin);
+  document.getElementById('checkOut').textContent = formatDate(data.checkout);
+  document.getElementById('guests').textContent = data.guests;
+  document.getElementById('totalAmount').textContent = '₹' + data.amount;
+</script>
+
+</body>
+</html>

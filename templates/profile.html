@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile | ResortEase</title>
+    <style>
+        :root {
+            --primary-color: #2c5282;
+            --secondary-color: #319795;
+            --accent-color: #dd6b20;
+            --background: #f7fafc;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Common Card Styles */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Sidebar Profile Card */
+        .profile-sidebar {
+            text-align: center;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+        }
+
+        .badge-loyalty {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stat-item span {
+            display: block;
+        }
+
+        .stat-val {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        /* Form Controls */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 500px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+        }
+
+        /* Bookings List */
+        .booking-card {
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--secondary-color);
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .booking-details h4 {
+            color: var(--text-main);
+        }
+
+        .booking-details p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .status-tag {
+            background-color: #e6fffa;
+            color: #234e52;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            margin-top: 15px;
+        }
+
+        .btn-primary:hover {
+            background-color: #23426b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Left Column: Profile Summary -->
+        <aside class="card profile-sidebar">
+            <div class="avatar-container">
+                <!-- Placeholder profile image -->
+                <img src="https://via.placeholder.com/120" alt="User Avatar" class="avatar">
+            </div>
+            <h3>User Account</h3>
+            <span class="badge-loyalty">Gold Member</span>
+            
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-val">4</span>
+                    <span class="stat-label">Trips</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-val">2,450</span>
+                    <span class="stat-label">Resort Points</span>
+                </div>
+            </div>
+
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Member since: November 2025</p>
+        </aside>
+
+        <!-- Right Column: Detail Tabs & Edits -->
+        <main class="main-content">
+            
+            <!-- Account Details Form -->
+            <section class="card">
+                <h2>Personal Details</h2>
+                <form id="profileForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" value="Guest User">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" value="guest@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" value="+91 98765 43210">
+                        </div>
+                        <div class="form-group">
+                            <label for="roomPref">Preferred Room Type</label>
+                            <select id="roomPref">
+                                <option value="deluxe" selected>Deluxe Ocean View</option>
+                                <option value="suite">Executive Suite</option>
+                                <option value="villa">Private Beach Villa</option>
+                                <option value="standard">Standard Cozy</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </section>
+
+            <!-- Upcoming Pre-Bookings -->
+            <section class="card">
+                <h2>Your Pre-Bookings</h2>
+                
+                <div class="booking-card">
+                    <div class="booking-details">
+                        <h4>The Whispering Pines Resort</h4>
+                        <p>Dates: Oct 12 - Oct 15, 2026</p>
+                        <p>Room: Deluxe Ocean View (2 Guests)</p>
+                    </div>
+                    <span class="status-tag">Confirmed</span>
+                </div>
+
+                <div class="booking-card">
+                    <div class="booking-details">
+                        <h4>Azure Coast Luxury Villa</h4>
+                        <p>Dates: Dec 24 - Dec 28, 2026</p>
+                        <p>Room: Private Beach Villa (4 Guests)</p>
+                    </div>
+                    <span class="status-tag" style="background-color: #feebc8; color: #744210;">Hold/Pending</span>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Simple client-side handle for form submission
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Profile details updated successfully!');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bookings | Resort Booking System</title>
+<style>
+  :root {
+    --primary: #0f6e5c;
+    --primary-dark: #0a4f42;
+    --accent: #e8b84b;
+    --bg: #f7f9f8;
+    --text: #223;
+    --muted: #5a6b66;
+    --card-bg: #ffffff;
+    --shadow: 0 8px 24px rgba(15, 110, 92, 0.08);
+    --success: #1f8f5f;
+    --warning: #b8860b;
+    --danger: #c0392b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    padding: 60px 20px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    font-size: 1.1rem;
+    color: #dff2ec;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  nav {
+    background: var(--primary-dark);
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: #eafaf4;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+  }
+  nav a:hover, nav a.active {
+    color: var(--accent);
+  }
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 20px 80px;
+  }
+  .status-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .status-tabs button {
+    background: #fff;
+    border: 1px solid #d9e2df;
+    color: var(--muted);
+    padding: 9px 20px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .status-tabs button:hover {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+  .status-tabs button.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .booking-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--primary);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+  }
+  .booking-card.hidden {
+    display: none;
+  }
+  .booking-main h3 {
+    color: var(--primary-dark);
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+  }
+  .booking-id {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .booking-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .booking-meta div {
+    display: flex;
+    flex-direction: column;
+  }
+  .booking-meta span.label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #93a29d;
+  }
+  .booking-meta span.value {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .booking-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .status-upcoming {
+    background: #eafaf1;
+    color: var(--success);
+  }
+  .status-completed {
+    background: #f0f2f4;
+    color: var(--muted);
+  }
+  .status-cancelled {
+    background: #fdecea;
+    color: var(--danger);
+  }
+  .booking-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .booking-actions button {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .btn-cancel {
+    background: #fdecea;
+    color: var(--danger);
+  }
+  .btn-cancel:hover {
+    background: #f8d7d3;
+  }
+  .btn-view {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-view:hover {
+    background: var(--primary-dark);
+  }
+  .empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--muted);
+    background: var(--card-bg);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    display: none;
+  }
+  .empty-state a.btn {
+    display: inline-block;
+    margin-top: 16px;
+    background: var(--primary);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 30, 25, 0.55);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open {
+    display: flex;
+  }
+  .modal-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: var(--shadow);
+  }
+  .modal-box h3 {
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+  }
+  .modal-box p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+  }
+  .modal-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+  .modal-buttons button {
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .modal-keep {
+    background: #f0f2f4;
+    color: var(--text);
+  }
+  .modal-confirm {
+    background: var(--danger);
+    color: #fff;
+  }
+  footer {
+    background: var(--primary-dark);
+    color: #cfe9e1;
+    text-align: center;
+    padding: 24px;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 640px) {
+    .booking-card { grid-template-columns: 1fr; }
+    .booking-side { align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My Bookings</h1>
+  <p>Track your upcoming stays, review past trips, and manage your reservations.</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="resorts.html">Resorts</a>
+  <a href="booking.html">Book Now</a>
+  <a href="mybooking.html" class="active">My Bookings</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+
+  <div class="status-tabs">
+    <button class="active" data-status="all">All</button>
+    <button data-status="upcoming">Upcoming</button>
+    <button data-status="completed">Completed</button>
+    <button data-status="cancelled">Cancelled</button>
+  </div>
+
+  <div id="bookingsList">
+
+    <div class="booking-card" data-status="upcoming" data-id="RB-482913">
+      <div class="booking-main">
+        <h3>Palm Bay Resort</h3>
+        <div class="booking-id">Booking ID: RB-482913</div>
+        <div class="booking-meta">
+          <div><span class="label">Room Type</span><span class="value">Deluxe Room</span></div>
+          <div><span class="label">Check-In</span><span class="value">1 Aug 2026</span></div>
+          <div><span class="label">Check-Out</span><span class="value">4 Aug 2026</span></div>
+          <div><span class="label">Guests</span><span class="value">2</span></div>
+          <div><span class="label">Total Paid</span><span class="value">₹6,300</span></div>
+        </div>
+      </div>
+      <div class="booking-side">
+        <span class="status-badge status-upcoming">Upcoming</span>
+        <div class="booking-actions">
+          <button class="btn-view">View</button>
+          <button class="btn-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-card" data-status="upcoming" data-id="RB-119284">
+      <div class="booking-main">
+        <h3>Lakeside Paradise</h3>
+        <div class="booking-id">Booking ID: RB-119284</div>
+        <div class="booking-meta">
+          <div><span class="label">Room Type</span><span class="value">Luxury Suite</span></div>
+          <div><span class="label">Check-In</span><span class="value">14 Sep 2026</span></div>
+          <div><span class="label">Check-Out</span><span class="value">17 Sep 2026</span></div>
+          <div><span class="label">Guests</span><span class="value">3</span></div>
+          <div><span class="label">Total Paid</span><span class="value">₹10,400</span></div>
+        </div>
+      </div>
+      <div class="booking-side">
+        <span class="status-badge status-upcoming">Upcoming</span>
+        <div class="booking-actions">
+          <button class="btn-view">View</button>
+          <button class="btn-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-card" data-status="completed" data-id="RB-037562">
+      <div class="booking-main">
+        <h3>Mountain View Retreat</h3>
+        <div class="booking-id">Booking ID: RB-037562</div>
+        <div class="booking-meta">
+          <div><span class="label">Room Type</span><span class="value">Standard Room</span></div>
+          <div><span class="label">Check-In</span><span class="value">10 Mar 2026</span></div>
+          <div><span class="label">Check-Out</span><span class="value">13 Mar 2026</span></div>
+          <div><span class="label">Guests</span><span class="value">2</span></div>
+          <div><span class="label">Total Paid</span><span class="value">₹3,800</span></div>
+        </div>
+      </div>
+      <div class="booking-side">
+        <span class="status-badge status-completed">Completed</span>

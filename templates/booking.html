@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Now | Resort Booking System</title>
+<style>
+  :root {
+    --primary: #0f6e5c;
+    --primary-dark: #0a4f42;
+    --accent: #e8b84b;
+    --bg: #f7f9f8;
+    --text: #223;
+    --muted: #5a6b66;
+    --card-bg: #ffffff;
+    --shadow: 0 8px 24px rgba(15, 110, 92, 0.08);
+    --error: #c0392b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    padding: 60px 20px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    font-size: 1.1rem;
+    color: #dff2ec;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  nav {
+    background: var(--primary-dark);
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 14px 0;
+  }
+  nav a {
+    color: #eafaf4;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+  }
+  nav a:hover, nav a.active {
+    color: var(--accent);
+  }
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 20px 80px;
+  }
+  .booking-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 36px;
+    border-top: 5px solid var(--primary);
+  }
+  .booking-card h2 {
+    color: var(--primary-dark);
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+  .booking-card > p {
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
+  label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+  input, select, textarea {
+    padding: 12px 14px;
+    border: 1px solid #d9e2df;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text);
+    background: #fbfdfc;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 110, 92, 0.12);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+  .error-text {
+    color: var(--error);
+    font-size: 0.8rem;
+    margin-top: 4px;
+    display: none;
+  }
+  .form-group.invalid input,
+  .form-group.invalid select {
+    border-color: var(--error);
+  }
+  .form-group.invalid .error-text {
+    display: block;
+  }
+  .price-summary {
+    grid-column: 1 / -1;
+    background: #f1f8f5;
+    border: 1px dashed var(--primary);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: var(--primary-dark);
+  }
+  .price-summary span.amount {
+    font-size: 1.3rem;
+    color: var(--primary);
+  }
+  .submit-btn {
+    grid-column: 1 / -1;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+  .submit-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+  }
+  .confirmation {
+    display: none;
+    grid-column: 1 / -1;
+    background: #eafaf1;
+    border: 1px solid var(--primary);
+    color: var(--primary-dark);
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  footer {
+    background: var(--primary-dark);
+    color: #cfe9e1;
+    text-align: center;
+    padding: 24px;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 640px) {
+    form { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Book Your Stay</h1>
+  <p>Fill in your details below and secure your room at your chosen resort in just a few clicks.</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="resorts.html">Resorts</a>
+  <a href="booking.html" class="active">Book Now</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+  <div class="booking-card">
+    <h2>Reservation Form</h2>
+    <p>Enter your stay details. Fields marked with * are required.</p>
+
+    <form id="bookingForm" novalidate>
+
+      <div class="form-group full" id="group-name">
+        <label for="fullName">Full Name *</label>
+        <input type="text" id="fullName" name="fullName" placeholder="e.g. Aditi Sharma" required>
+        <span class="error-text">Please enter your full name.</span>
+      </div>
+
+      <div class="form-group" id="group-email">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        <span class="error-text">Please enter a valid email.</span>
+      </div>
+
+      <div class="form-group" id="group-phone">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" name="phone" placeholder="e.g. 9876543210" required>
+        <span class="error-text">Please enter a valid phone number.</span>
+      </div>
+
+      <div class="form-group" id="group-resort">
+        <label for="resort">Select Resort *</label>
+        <select id="resort" name="resort" required>
+          <option value="">-- Choose a resort --</option>
+          <option value="palm-bay" data-price="4500">Palm Bay Resort</option>
+          <option value="mountain-view" data-price="3800">Mountain View Retreat</option>
+          <option value="lakeside" data-price="5200">Lakeside Paradise</option>
+          <option value="desert-oasis" data-price="4000">Desert Oasis</option>
+        </select>
+        <span class="error-text">Please select a resort.</span>
+      </div>
+
+      <div class="form-group" id="group-roomtype">
+        <label for="roomType">Room Type *</label>
+        <select id="roomType" name="roomType" required>
+          <option value="">-- Choose a room type --</option>
+          <option value="standard" data-multiplier="1">Standard Room</option>
+          <option value="deluxe" data-multiplier="1.4">Deluxe Room</option>
+          <option value="suite" data-multiplier="2">Luxury Suite</option>
+        </select>
+        <span class="error-text">Please select a room type.</span>
+      </div>
+
+      <div class="form-group" id="group-checkin">
+        <label for="checkIn">Check-In Date *</label>
+        <input type="date" id="checkIn" name="checkIn" required>
+        <span class="error-text">Please select a check-in date.</span>
+      </div>
+
+      <div class="form-group" id="group-checkout">
+        <label for="checkOut">Check-Out Date *</label>
+        <input type="date" id="checkOut" name="checkOut" required>
+        <span class="error-text">Check-out must be after check-in.</span>
+      </div>
+
+      <div class="form-group" id="group-guests">
+        <label for="guests">Number of Guests *</label>
+        <input type="number" id="guests" name="guests" min="1" max="10" value="2" required>
+        <span class="error-text">Enter a number between 1 and 10.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="specialRequests">Special Requests</label>
+        <input type="text" id="specialRequests" name="specialRequests" placeholder="Optional">
+      </div>
+
+      <div class="price-summary" id="priceSummary">
+        <span>Estimated Total</span>
+        <span class="amount" id="estimatedAmount">₹0 / night</span>
+      </div>
+
+      <button type="submit" class="submit-btn">Confirm Booking</button>
+
+      <div class="confirmation" id="confirmationMessage">
+        Booking request submitted! A confirmation email will be sent shortly.
+      </div>
+
+    </form>
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 Resort Booking System. Built as a project by the development team.
+</footer>
+
+<script>
+  const form = document.getElementById('bookingForm');
+  const resortSelect = document.getElementById('resort');
+  const roomTypeSelect = document.getElementById('roomType');
+  const amountDisplay = document.getElementById('estimatedAmount');
+  const confirmationMessage = document.getElementById('confirmationMessage');
+
+  function updateEstimate() {
+    const resortOption = resortSelect.options[resortSelect.selectedIndex];
+    const roomOption = roomTypeSelect.options[roomTypeSelect.selectedIndex];
+    const basePrice = resortOption ? parseFloat(resortOption.dataset.price) || 0 : 0;
+    const multiplier = roomOption ? parseFloat(roomOption.dataset.multiplier) || 1 : 1;
+    const total = basePrice * multiplier;
+    amountDisplay.textContent = total > 0 ? `₹${total.toFixed(0)} / night` : '₹0 / night';
+  }
+
+  resortSelect.addEventListener('change', updateEstimate);
+  roomTypeSelect.addEventListener('change', updateEstimate);
+
+  function setValidity(groupId, isValid) {
+    const group = document.getElementById(groupId);
+    if (!group) return;
+    group.classList.toggle('invalid', !isValid);
+  }
+
+  function validateForm() {
+    let valid = true;
+
+    const fullName = document.getElementById('fullName').value.trim();
+    setValidity('group-name', fullName.length > 1);
+    if (fullName.length <= 1) valid = false;
+
+    const email = document.getElementById('email').value.trim();
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    setValidity('group-email', emailValid);
+    if (!emailValid) valid = false;
+
+    const phone = document.getElementById('phone').value.trim();
+    const phoneValid = /^\d{7,15}$/.test(phone);
+    setValidity('group-phone', phoneValid);
+    if (!phoneValid) valid = false;
+
+    const resortValid = resortSelect.value !== '';
+    setValidity('group-resort', resortValid);
+    if (!resortValid) valid = false;
+
+    const roomValid = roomTypeSelect.value !== '';
+    setValidity('group-roomtype', roomValid);
+    if (!roomValid) valid = false;
+
+    const checkIn = document.getElementById('checkIn').value;
+    setValidity('group-checkin', !!checkIn);
+    if (!checkIn) valid = false;
+
+    const checkOut = document.getElementById('checkOut').value;
+    const datesValid = checkIn && checkOut && new Date(checkOut) > new Date(checkIn);
+    setValidity('group-checkout', datesValid);
+    if (!datesValid) valid = false;
+
+    const guests = parseInt(document.getElementById('guests').value, 10);
+    const guestsValid = guests >= 1 && guests <= 10;
+    setValidity('group-guests', guestsValid);
+    if (!guestsValid) valid = false;
+
+    return valid;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    confirmationMessage.style.display = 'none';
+
+    if (validateForm()) {
+      confirmationMessage.style.display = 'block';
+      confirmationMessage.textContent =
+        `Thank you, ${document.getElementById('fullName').value.trim()}! Your booking request has been received.`;
+      // In a real system, this is where the data would be sent to the server
+      // via fetch() to a backend endpoint (e.g. PHP or Node.js API).
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Our Rooms | Luxury Resort</title>
+    <style>
+        /* Base Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #b89255;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #b89255;
+        }
+
+        /* Header Section */
+        .header-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .header-section h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .header-section p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* Main Container & Filter Info */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: #222;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 30px;
+            border-bottom: 3px solid #b89255;
+        }
+
+        /* Rooms Grid Container */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        /* Room Card Design */
+        .room-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .room-image-wrapper {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .room-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .room-card:hover .room-image {
+            transform: scale(1.05);
+        }
+
+        .room-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #b89255;
+            color: white;
+            padding: 5px 15px;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+
+        .room-content {
+            padding: 25px;
+        }
+
+        .room-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #b89255;
+            margin-bottom: 10px;
+        }
+
+        .room-price span {
+            font-size: 14px;
+            color: #777;
+            font-weight: 400;
+        }
+
+        .room-title {
+            font-size: 20px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .room-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+            height: 66px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Amenities Icons/Text List */
+        .room-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .amenity-item {
+            font-size: 13px;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Booking Button */
+        .btn-book {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #222;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-book:hover {
+            background-color: #b89255;
+        }
+
+        /* Footer Customization */
+        footer {
+            background-color: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        /* Responsive Breakpoint adjustments */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-section h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="#" class="logo">OASIS RESORT</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="room.html" class="active">Rooms</a></li>
+            <li><a href="amenities.html">Amenities</a></li>
+            <li><a href="booking.html">My Bookings</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header Banner -->
+    <header class="header-section">
+        <h1>Our Accommodations</h1>
+        <p>Discover the perfect blend of luxury, comfort, and serene views.</p>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container">
+        
+        <div class="section-title">
+            <h2>Select Your Sanctuary</h2>
+        </div>
+
+        <div class="rooms-grid">
+            
+            <!-- Room Card 1: Deluxe Suite -->
+            <div class="room-card">
+                <div class="room-image-wrapper">
+                    <span class="room-badge">Popular</span>
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=600&q=80" alt="Deluxe Ocean Suite" class="room-image">
+                </div>
+                <div class="room-content">
+                    <div class="room-price">₹8,500 <span>/ Night</span></div>
+                    <h3 class="room-title">Deluxe Ocean Suite</h3>
+                    <p class="room-description">Wake up to breathtaking panoramic views of the ocean. Features a private balcony, custom premium bedding, and a sprawling marble bath setup.</p>
+                    <div class="room-amenities">
+                        <div class="amenity-item">🌊 Ocean View</div>
+                        <div class="amenity-item">📶 Free Wi-Fi</div>
+                        <div class="amenity-item">📺 55" Smart TV</div>
+                        <div class="amenity-item">🍹 Mini Bar</div>
+                    </div>
+                    <a href="booking.html?room=deluxe-ocean" class="btn-book">Pre-Book Now</a>
+                </div>
+            </div>
+
+            <!-- Room Card 2: Premium Villa -->
+            <div class="room-card">
+                <div class="room-image-wrapper">
+                    <span class="room-badge">Luxury</span>
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=600&q=80" alt="Private Pool Villa" class="room-image">
+                </div>
+                <div class="room-content">
+                    <div class="room-price">₹18,000 <span>/ Night</span></div>
+                    <h3 class="room-title">Private Plunge Pool Villa</h3>
+                    <p class="room-description">Ultimate seclusion. Your own private oasis complete with an infinity plunge pool, outdoor rain shower, personal butler service, and direct garden access.</p>
+                    <div class="room-amenities">
+                        <div class="amenity-item">🏊 Private Pool</div>
+                        <div class="amenity-item">🍳 Breakfast Inc.</div>
+                        <div class="amenity-item">📶 Free Wi-Fi</div>
+                        <div class="amenity-item">🧊 Air Conditioned</div>
+                    </div>
+                    <a href="booking.html?room=pool-villa" class="btn-book">Pre-Book Now</a>
+                </div>
+            </div>
+
+            <!-- Room Card 3: Executive Family Room -->
+            <div class="room-card">
+                <div class="room-image-wrapper">
+                    <span class="room-badge">Family Choice</span>
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80" alt="Executive Family Suite" class="room-image">
+                </div>
+                <div class="room-content">
+                    <div class="room-price">₹12,000 <span>/ Night</span></div>
+                    <h3 class="room-title">Executive Family Suite</h3>
+                    <p class="room-description">Perfect space optimized for families. Offers two interconnected rooms, a dedicated lounge area, and a child-safe balcony overlooking the resort gardens.</p>
+                    <div class="room-amenities">
+                        <div class="amenity-item">👨‍👩‍👧 Family Size</div>
+                        <div class="amenity-item">🏡 Garden View</div>
+                        <div class="amenity-item">☕ Coffee Maker</div>
+                        <div class="amenity-item">🛁 Bathtub</div>
+                    </div>
+                    <a href="booking.html?room=family-suite" class="btn-book">Pre-Book Now</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer Area -->
+    <footer>
+        <p>&copy; 2026 Oasis Luxury Resort. All rights reserved. | Pre-Resort Booking Portal</p>
+    </footer>
+
+</body>
+</html>

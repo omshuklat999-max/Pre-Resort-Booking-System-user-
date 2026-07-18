@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery | Resort Booking System</title>
+<style>
+  :root {
+    --primary: #0f6e5c;
+    --primary-dark: #0a4f42;
+    --accent: #e8b84b;
+    --bg: #f7f9f8;
+    --text: #223;
+    --muted: #5a6b66;
+    --card-bg: #ffffff;
+    --shadow: 0 8px 24px rgba(15, 110, 92, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    padding: 60px 20px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  header p {
+    font-size: 1.1rem;
+    color: #dff2ec;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  nav {
+    background: var(--primary-dark);
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+  }
+  nav a {
+    color: #eafaf4;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+  }
+  nav a:hover, nav a.active {
+    color: var(--accent);
+  }
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 20px 80px;
+  }
+  .category-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 34px;
+  }
+  .category-tabs button {
+    background: #fff;
+    border: 1px solid #d9e2df;
+    color: var(--muted);
+    padding: 9px 20px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .category-tabs button:hover {
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+  .category-tabs button.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+  }
+  .gallery-item {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    aspect-ratio: 4 / 3;
+    background: #e2ece8;
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .gallery-item:hover img {
+    transform: scale(1.06);
+  }
+  .gallery-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 14px 16px;
+    background: linear-gradient(to top, rgba(10,79,66,0.85), rgba(10,79,66,0));
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .gallery-item.hidden {
+    display: none;
+  }
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 30, 25, 0.9);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+  }
+  .lightbox.open {
+    display: flex;
+  }
+  .lightbox-content {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+  }
+  .lightbox-content img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .lightbox-caption {
+    color: #eafaf4;
+    margin-top: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .lightbox-close, .lightbox-prev, .lightbox-next {
+    position: absolute;
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: #fff;
+    font-size: 1.4rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+  }
+  .lightbox-close:hover, .lightbox-prev:hover, .lightbox-next:hover {
+    background: rgba(255,255,255,0.25);
+  }
+  .lightbox-close {
+    top: 24px;
+    right: 24px;
+  }
+  .lightbox-prev {
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .lightbox-next {
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  footer {
+    background: var(--primary-dark);
+    color: #cfe9e1;
+    text-align: center;
+    padding: 24px;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 640px) {
+    .lightbox-prev, .lightbox-next { width: 38px; height: 38px; font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Resort Gallery</h1>
+  <p>Take a look around — rooms, pools, dining, and the spaces that make every stay memorable.</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="resorts.html">Resorts</a>
+  <a href="booking.html">Book Now</a>
+  <a href="gallery.html" class="active">Gallery</a>
+  <a href="about.html">About</a>
+  <a href="faq.html">FAQ</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+
+  <div class="category-tabs">
+    <button class="active" data-category="all">All</button>
+    <button data-category="rooms">Rooms</button>
+    <button data-category="pool">Pool</button>
+    <button data-category="dining">Dining</button>
+    <button data-category="exterior">Exterior</button>
+    <button data-category="spa">Spa</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-item" data-category="rooms" data-caption="Deluxe Room with Garden View">
+      <img src="https://picsum.photos/seed/resort-room1/600/450" alt="Deluxe room with garden view" loading="lazy">
+      <div class="gallery-caption">Deluxe Room</div>
+    </div>
+    <div class="gallery-item" data-category="rooms" data-caption="Luxury Suite Interior">
+      <img src="https://picsum.photos/seed/resort-room2/600/450" alt="Luxury suite interior" loading="lazy">
+      <div class="gallery-caption">Luxury Suite</div>
+    </div>
+    <div class="gallery-item" data-category="pool" data-caption="Infinity Pool at Sunset">
+      <img src="https://picsum.photos/seed/resort-pool1/600/450" alt="Infinity pool at sunset" loading="lazy">
+      <div class="gallery-caption">Infinity Pool</div>
+    </div>
+    <div class="gallery-item" data-category="pool" data-caption="Kids' Splash Pool">
+      <img src="https://picsum.photos/seed/resort-pool2/600/450" alt="Kids splash pool" loading="lazy">
+      <div class="gallery-caption">Kids' Pool</div>
+    </div>
+    <div class="gallery-item" data-category="dining" data-caption="Beachside Dining Area">
+      <img src="https://picsum.photos/seed/resort-dining1/600/450" alt="Beachside dining area" loading="lazy">
+      <div class="gallery-caption">Beachside Dining</div>
+    </div>
+    <div class="gallery-item" data-category="dining" data-caption="Rooftop Restaurant">
+      <img src="https://picsum.photos/seed/resort-dining2/600/450" alt="Rooftop restaurant" loading="lazy">
+      <div class="gallery-caption">Rooftop Restaurant</div>
+    </div>
+    <div class="gallery-item" data-category="exterior" data-caption="Resort Main Entrance">
+      <img src="https://picsum.photos/seed/resort-ext1/600/450" alt="Resort main entrance" loading="lazy">
+      <div class="gallery-caption">Main Entrance</div>
+    </div>
+    <div class="gallery-item" data-category="exterior" data-caption="Lakeside View at Dusk">
+      <img src="https://picsum.photos/seed/resort-ext2/600/450" alt="Lakeside view at dusk" loading="lazy">
+      <div class="gallery-caption">Lakeside View</div>
+    </div>
+    <div class="gallery-item" data-category="spa" data-caption="Spa Relaxation Room">
+      <img src="https://picsum.photos/seed/resort-spa1/600/450" alt="Spa relaxation room" loading="lazy">
+      <div class="gallery-caption">Spa Room</div>
+    </div>
+    <div class="gallery-item" data-category="spa" data-caption="Outdoor Massage Cabana">
+      <img src="https://picsum.photos/seed/resort-spa2/600/450" alt="Outdoor massage cabana" loading="lazy">
+      <div class="gallery-caption">Massage Cabana</div>
+    </div>
+    <div class="gallery-item" data-category="rooms" data-caption="Standard Room">
+      <img src="https://picsum.photos/seed/resort-room3/600/450" alt="Standard room" loading="lazy">
+      <div class="gallery-caption">Standard Room</div>
+    </div>
+    <div class="gallery-item" data-category="exterior" data-caption="Aerial View of the Resort">
+      <img src="https://picsum.photos/seed/resort-ext3/600/450" alt="Aerial view of the resort" loading="lazy">
+      <div class="gallery-caption">Aerial View</div>
+    </div>
+  </div>
+
+</main>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <button class="lightbox-prev" id="lightboxPrev">&#10094;</button>
+  <div class="lightbox-content">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+  <button class="lightbox-next" id="lightboxNext">&#10095;</button>
+</div>
+
+<footer>
+  &copy; 2026 Resort Booking System. Built as a project by the development team.
+</footer>
+
+<script>
+  const categoryButtons = document.querySelectorAll('.category-tabs button');
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+
+  let visibleItems = Array.from(galleryItems);
+  let currentIndex = 0;
+
+  categoryButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      categoryButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const category = btn.dataset.category;
+
+      galleryItems.forEach(item => {
+        const matches = category === 'all' || item.dataset.category === category;
+        item.classList.toggle('hidden', !matches);
+      });
+
+      visibleItems = Array.from(galleryItems).filter(item => !item.classList.contains('hidden'));
+    });
+  });
+
+  function openLightbox(index) {
+    if (!visibleItems.length) return;
+    currentIndex = index;
+    const item = visibleItems[currentIndex];
+    const img = item.querySelector('img');
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightboxCaption.textContent = item.dataset.caption || '';
+    lightbox.classList.add('open');
+  }
+
+  function showRelative(offset) {
+    if (!visibleItems.length) return;
+    currentIndex = (currentIndex + offset + visibleItems.length) % visibleItems.length;
+    openLightbox(currentIndex);
+  }
+
+  galleryItems.forEach(item => {
+    item.addEventListener('click', () => {
+      visibleItems = Array.from(galleryItems).filter(i => !i.classList.contains('hidden'));
+      const index = visibleItems.indexOf(item);
+      openLightbox(index);
+    });
+  });
+
+  lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
+  lightboxPrev.addEventListener('click', () => showRelative(-1));
+  lightboxNext.addEventListener('click', () => showRelative(1));
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.classList.remove('open');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') lightbox.classList.remove('open');
+    if (e.key === 'ArrowLeft') showRelative(-1);
+    if (e.key === 'ArrowRight') showRelative(1);
+  });
+</script>
+
+</body>
+</html>
